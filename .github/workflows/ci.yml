@@ -83,8 +83,6 @@ jobs:
     name: DSH 0.3 install smoke
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      DSH_HOME: ${{ runner.temp }}/dsh-home
     steps:
       - uses: actions/checkout@v7
 
@@ -113,6 +111,8 @@ jobs:
         run: npm install --global @deepseek-ai/dsh@0.3.0-rc.1
 
       - name: Prove plugin install gate
+        env:
+          DSH_HOME: ${{ runner.temp }}/dsh-home
         run: |
           dsh plugin --profile compat add "$GITHUB_WORKSPACE/$TARBALL"
           node -e "const p=require(process.env.DSH_HOME + '/profiles/compat/package.json'); if (!p.dependencies?.['dsh-image-forge']) process.exit(1)"
