@@ -116,7 +116,7 @@
     "@types/react-dom": "^19.3.0",
     "@xyflow/react": "^12.12.1",
     "tsdown": "0.23.7",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.2.0",
