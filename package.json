@@ -115,7 +115,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@xyflow/react": "^12.12.1",
-    "tsdown": "0.23.7",
+    "tsdown": "0.23.9",
     "typescript": "5.9.3"
   },
   "peerDependencies": {
