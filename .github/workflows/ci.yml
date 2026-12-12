@@ -47,7 +47,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24.22.3
           cache: pnpm
 
       - name: Install
@@ -78,3 +78,43 @@ jobs:
         run: |
           npm pack --dry-run --json --ignore-scripts > pack.json
           node -e "const p=require('./pack.json'); const e=p[0]; console.log('files', e.files.length, 'size', e.size, 'unpacked', e.unpackedSize); if (e.files.some(f=>/\.pyc$|__pycache__/.test(f.path))) { console.error('bytecode leaked'); process.exit(1) }"
+
+  dsh-install-smoke:
+    name: DSH 0.3 install smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Pack install artifact
+        run: |
+          npm pack --json --ignore-scripts > pack.json
+          node -e "process.stdout.write(require('./pack.json')[0].filename)" > tarball.txt
+          echo "TARBALL=$(cat tarball.txt)" >> "$GITHUB_ENV"
+
+      - name: Install DSH 0.3
+        run: npm install --global @deepseek-ai/dsh@0.3.0-rc.1
+
+      - name: Prove plugin install gate
+        env:
+          DSH_HOME: ${{ runner.temp }}/dsh-home
+        run: |
+          dsh plugin --profile compat add "$GITHUB_WORKSPACE/$TARBALL"
+          node -e "const p=require(process.env.DSH_HOME + '/profiles/compat/package.json'); if (!p.dependencies?.['dsh-image-forge']) process.exit(1)"
+          dsh --profile compat --dump-config > config.yml
+          grep -F "name: dsh-image-forge" config.yml
