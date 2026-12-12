@@ -1,6 +1,6 @@
 # 本地安装到 DSH Desktop
 
-面向 `dsh-image-forge` 的本地构建与安装。已在本机 DSH Desktop `0.2.1-rc.2`（profile `desktop`）实测通过。
+面向 `dsh-image-forge` 的本地构建与安装。0.4.1 起要求 DSH **0.3.0-rc.1 或更高的 0.3.x**；本机使用 DSH Desktop `0.3.0-rc.1` 验证。
 
 > 普通用户不需要走这条路径：插件已发布到 npm，桌面版「插件 → 发现」里搜索或直接输入包名 `dsh-image-forge` 安装，或 `dsh plugin --profile <profile> add dsh-image-forge`。本页只面向改代码后本机验证的场景。
 
@@ -42,7 +42,7 @@ npx npm pack --ignore-scripts
 `dsh plugin add` 按 semver 判断升级。若 tarball 版本与已装版本相同，pnpm 会认为「已是最新」而不重装。**改了代码再装，必须先升版本号**：
 
 ```bash
-npm version patch --no-git-tag-version   # 0.2.0-dev.1 → 0.2.0-dev.2
+npm version patch --no-git-tag-version   # 0.4.1 → 0.4.2
 ```
 
 ---
@@ -50,7 +50,7 @@ npm version patch --no-git-tag-version   # 0.2.0-dev.1 → 0.2.0-dev.2
 ## 二、安装
 
 ```bash
-dsh plugin --profile desktop add "D:/file/qwen生图插件/dsh-image-forge/dsh-image-forge-0.2.0-dev.1.tgz"
+dsh plugin --profile desktop add "D:/file/qwen生图插件/dsh-image-forge/dsh-image-forge-0.4.1.tgz"
 ```
 
 路径要用**绝对路径**、加引号（路径里有些字符会让 shell 误解）。
@@ -59,7 +59,7 @@ dsh plugin --profile desktop add "D:/file/qwen生图插件/dsh-image-forge/dsh-i
 
 ```bash
 # tarball
-dsh plugin --profile desktop add "<绝对路径>/dsh-image-forge-0.2.0-dev.1.tgz"
+dsh plugin --profile desktop add "<绝对路径>/dsh-image-forge-0.4.1.tgz"
 
 # 直接指向源码目录（适合改了代码反复测，但不会复制文件，改 src 需自行 build）
 dsh plugin --profile desktop add "D:/file/qwen生图插件/dsh-image-forge"
@@ -72,8 +72,8 @@ dsh plugin --profile desktop add github:Demerier/dsh-image-forge
 
 ```
 dependencies:
-- dsh-image-forge 0.1.0
-+ dsh-image-forge 0.2.0-dev.1
+- dsh-image-forge 0.4.0
++ dsh-image-forge 0.4.1
 Done in 7.2s using pnpm v11.28.5
 ```
 
@@ -146,9 +146,9 @@ dsh plugin --profile desktop remove dsh-image-forge
 
 | 项 | 值 |
 |---|---|
-| DSH Desktop 版本 | `0.2.1-rc.2` |
+| DSH Desktop 版本 | `0.3.0-rc.1` |
 | CLI 路径 | `D:/software/dsh/resources/runtime/cli/bin/dsh.cmd` |
 | profile 目录 | `C:\Users\Demeri\.dsh\profiles\desktop` |
-| 已装版本 | `0.2.0-dev.2`（由 tarball 安装） |
-| tarball | `dsh-image-forge-0.2.0-dev.2.tgz`，41 文件，1.6 MB |
-| 测试结果 | 11 个文件 / 158 用例全通过（构建后运行） |
+| 已装版本 | `0.4.1`（由 tarball 安装） |
+| tarball | `dsh-image-forge-0.4.1.tgz`，81 文件，1.9 MB |
+| 测试结果 | `pnpm typecheck`、`pnpm build`、`pnpm test`、DSH 0.3 安装 smoke 与 Web UI 冒烟全部通过 |
