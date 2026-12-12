@@ -8,11 +8,11 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-blue)](https://github.com/topics/dsh-plugin)
 
-在 DeepSeek Harness 里生图、改图：底模是本机的 **Qwen-Image 2.1** 或 **MOSS-Image**，由设置页的 `comfyModel` 选。当前发布版本：`0.4.0`（[发布说明](docs/release-notes-0.4.0.md)）。
+在 DeepSeek Harness 里生图、改图：底模是本机的 **Qwen-Image 2.1** 或 **MOSS-Image**，由设置页的 `comfyModel` 选。当前发布版本：`0.4.1`（[发布说明](docs/release-notes-0.4.1.md)）。
 
 说「画一张 16:9 的夏日饮料海报」，出图；丢一张客厅照片说「改成晚上的」，改图。比例、像素由插件换算，不用你查表；成果按**画板**归档，工作台里能看、能摆、能接着改。
 
-0.4.0 的工作台以 React Flow 无限画布为核心：快速合成器、`@` 参考图选择、2K 画布、实时 MOSS 布局节点和分页 ComfyUI 日志都在同一个工作区里。
+0.4.x 的工作台以 React Flow 无限画布为核心：快速合成器、`@` 参考图选择、2K 画布、实时 MOSS 布局节点和分页 ComfyUI 日志都在同一个工作区里。
 
 ![图像工作台：项目、画布、节点详情和 ComfyUI 日志在同一级页签中，画布支持拖拽、连线和属性检查](docs/images/studio-workbench.png)
 
@@ -26,6 +26,8 @@
 
 需要**本机装好的 ComfyUI + 当前底模的三个权重**（默认 Qwen-Image 2.1，也可切 MOSS-Image）。文生图、改图（图生图）都跑在这台机器上，
 首次下载权重之后完全离线，不联网、不耗云端额度。
+
+- DSH **0.3.0-rc.1 或更高的 0.3.x**；0.4.1 起不再支持 DSH 0.2。Node 需为 **24.22.3+ 的 24.x** 或 **26.13.1+**。
 
 - 显存 8 GB 起步（实测机型 RTX 4070 Laptop）。**已经装过 ComfyUI**：`node scripts/start-comfyui.mjs` 一条命令起后端并等到就绪，`--doctor` 只体检（安装/torch/五个权重/显存）。**没装过**：照 [部署指引](docs/comfyui-deployment.md) 从零装。
 - 插件不捆绑模型权重；先用 `--doctor` 查看缺什么，再从工作台或 `image_forge_setup` 下载。下载默认只出计划，必须显式 `confirm: true` 才写盘。
@@ -258,6 +260,7 @@ ComfyUI 后端与工作流占位符协议（`{{prompt}}` / `{{seed}}` / `{{image
 | [docs/local-install.md](docs/local-install.md) | 开发：本机构建、打包、tarball 安装 |
 | [docs/testing.md](docs/testing.md) | 开发：怎么跑测试 |
 | [docs/client-bundle.md](docs/client-bundle.md) | 开发：改客户端和设置页 UI |
-| [docs/release-notes-0.4.0.md](docs/release-notes-0.4.0.md) | 当前 0.4.0：工作台、布局 2.0、命名迁移与发布门禁 |
+| [docs/release-notes-0.4.1.md](docs/release-notes-0.4.1.md) | 当前 0.4.1：DSH 0.3 RC 兼容、安装门限与发布验证 |
+| [docs/release-notes-0.4.0.md](docs/release-notes-0.4.0.md) | 0.4.0：工作台、布局 2.0、命名迁移与发布门禁 |
 | [docs/release-notes-0.3.0.md](docs/release-notes-0.3.0.md) | 0.3.0 的能力、执行后端与发布边界 |
 | [docs/release-notes-0.2.0.md](docs/release-notes-0.2.0.md) | 0.2.0 的历史迁移说明 |
